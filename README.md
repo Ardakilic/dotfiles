@@ -102,7 +102,7 @@ your Apple ID before running `make install-deps`.
 - [MonoLisa Nerd Font patch](https://github.com/daylinmorgan/monolisa-nerdfont-patch) (`MonoLisaCode Nerd Font`)
 - [monolisa-nerdfonts](https://github.com/monolisaFont/monolisa-nerdfonts) (alternative patcher — builds a Nerd Fonts-patched MonoLisa Code from your own commercial font files via the official Nerd Fonts patcher Docker image)
 
-Needed for icons and prompt.
+`MonoLisaCode Nerd Font` is used for the editors, their integrated terminals, WezTerm, and Ghostty. It provides icons and prompt glyphs.
 
 ### Alternative Fonts (Free)
 
