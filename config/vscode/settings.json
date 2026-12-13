@@ -1,7 +1,7 @@
 {
     // Font
     // Alternatives: "Hack Nerd Font", "FiraCode Nerd Font"
-    "editor.fontFamily": "MonoLisaCode", // Or "'MonoLisaCode'"
+    "editor.fontFamily": "MonoLisaCode Nerd Font", // Or "'MonoLisaCode Nerd Font'"
     // When lineHeight is set to zero, VS Code will figure out the
     // the height automatically based on the font
     "editor.lineHeight": 0,

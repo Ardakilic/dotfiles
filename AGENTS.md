@@ -90,7 +90,7 @@ There are no tests, linters, or type checkers. Validation is via `scripts/valida
 - **OS:** macOS (Darwin) — Homebrew paths (`/opt/homebrew/...`), macOS app support dirs
 - **Shell:** zsh (powerlevel10k theme, zinit plugin manager)
 - **Terminal:** WezTerm nightly and Ghostty (stable). Some `.zshrc` features gate on `$TERM_PROGRAM` and fire for both `WezTerm` and `ghostty`.
-- **Font:** MonoLisaCode (paid, Nerd Font patched) — Nerd Font variant: "MonoLisaCode Nerd Font". Fallbacks: Hack Nerd Font, FiraCode Nerd Font
+- **Font:** MonoLisaCode Nerd Font (paid, patched — used for editor + terminal). Fallbacks: Hack Nerd Font, FiraCode Nerd Font
 - **Package Manager:** Homebrew only (no npm/pip/gem)
 - **Modern tools:** fzf (fuzzy finder), zoxide (replaces cd with smart directory tracking)
 - **Pager:** Delta uses its default paging behavior (`less`), invoked via `[pager] diff = delta` in `.gitconfig`. No `paging = never` override and no custom `LESS` env var — both removed in favor of defaults.
