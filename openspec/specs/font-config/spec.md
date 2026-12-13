@@ -8,7 +8,7 @@ TBD - created by archiving change 2026-06-24-rename-monolisa-to-monolisacode. Up
 Every configuration file that selects the primary font MUST use the
 MonoLisa v3 family names. Editor configuration files (VS Code, VS
 Code Insiders, VSCodium) MUST set the editor font
-family to `MonoLisaCode`. Terminal and TUI configuration files
+family to `MonoLisaCode Nerd Font`. Terminal and TUI configuration files
 (WezTerm AND Ghostty) MUST set the font to `MonoLisaCode Nerd Font`.
 No configuration file in `config/` MUST reference the pre-v3 names
 `MonoLisa` or `MonoLisa Nerd Font`.
@@ -17,21 +17,21 @@ No configuration file in `config/` MUST reference the pre-v3 names
 is being added to the repo. The existing requirement already
 established that terminal/TUI configs use the Nerd Font variant; this
 delta extends the same rule to the new Ghostty config and widens the
-"no stale v2 names" grep scenario to cover it. The role split
-(editors = base, terminals = Nerd Font) is preserved and extended.
+"no stale v2 names" grep scenario to cover it. Editors and terminals
+now use the same Nerd Font family.
 
 **Migration**: None for existing files. The new `config/ghostty/config.ghostty`
 MUST set `font-family = "MonoLisaCode Nerd Font"` from creation. The
 "no stale v2 names" grep now also scans `config/ghostty/`, which
 contains no v2 names on creation, so the check continues to pass.
 
-#### Scenario: editor settings use MonoLisaCode
+#### Scenario: editor settings use MonoLisaCode Nerd Font
 
 - **WHEN** a developer reads the `editor.fontFamily` value in
   `config/vscode/settings.json`, `config/vscode-insiders/settings.json`,
   and `config/vscodium/settings.json`
-- **THEN** the value is `MonoLisaCode`
-- **AND** the inline comment reads `// Or "'MonoLisaCode'"`
+- **THEN** the value is `MonoLisaCode Nerd Font`
+- **AND** the inline comment reads `// Or "'MonoLisaCode Nerd Font'"`
 
 #### Scenario: terminal config uses the Nerd Font variant
 
@@ -77,31 +77,25 @@ in the Brewfile MUST remain as-is.
 - **THEN** `cask "font-fira-code-nerd-font"` and
   `cask "font-hack-nerd-font"` are still present
 
-### Requirement: Role split is preserved
+### Requirement: Editors and terminals use the same font
 
-The rename MUST preserve the existing role split: the editor surface
-uses the base font (`MonoLisaCode`) and the integrated terminal /
-TUI applications use the Nerd Font-patched variant
-(`MonoLisaCode Nerd Font`) for powerline glyphs and icons. The rename
-MUST NOT collapse the two variants into one or change which file uses
-which variant. The Ghostty terminal config, like the WezTerm terminal
-config, MUST use the Nerd Font variant (not the base font), because
-it hosts the powerlevel10k prompt which requires Nerd Font glyphs.
+The editor surface, integrated terminals, and terminal / TUI
+applications MUST use `MonoLisaCode Nerd Font`. The WezTerm and
+Ghostty terminal configs use it for powerline glyphs and icons.
 
-**Reason**: A second terminal config is being added; the role split
-must extend to it. Ghostty hosts the same p10k prompt as WezTerm
-(via the widened `.zshrc` gate), so it requires the Nerd Font variant
-for glyph rendering, exactly like WezTerm.
+**Reason**: A single font family keeps editor and terminal settings
+consistent. Ghostty hosts the same p10k prompt as WezTerm (via the
+`.zshrc` gate), so both require Nerd Font glyphs.
 
 **Migration**: None. The new `config/ghostty/config.ghostty` MUST set
 `font-family = "MonoLisaCode Nerd Font"` (not the base `MonoLisaCode`)
 from creation.
 
-#### Scenario: editor settings use the base font
+#### Scenario: editor settings use the Nerd Font
 
 - **WHEN** a developer reads the `editor.fontFamily` value in any
   IDE `settings.json`
-- **THEN** the value is `MonoLisaCode` (no `Nerd Font` suffix)
+- **THEN** the value is `MonoLisaCode Nerd Font`
 
 #### Scenario: WezTerm uses the Nerd Font variant
 
@@ -140,12 +134,14 @@ introduced — the integrated terminal inherits `editor.fontSize`.
 
 ### Requirement: Documentation reflects v3 names
 
-`README.md` and `AGENTS.md` MUST reference the MonoLisa v3 family
-names (`MonoLisaCode` and `MonoLisaCode Nerd Font`) rather than the
-pre-v3 names. The MonoLisa.dev link and the Nerd Font patch link in
-`README.md` MUST remain valid and point to the same projects. The
-documentation MUST make clear that BOTH terminal configs (WezTerm
-and Ghostty) use the `MonoLisaCode Nerd Font` variant.
+`README.md` and `AGENTS.md` MUST identify `MonoLisaCode Nerd Font` as
+the configured family for editors and terminals. The README MAY also
+name the base MonoLisa v3 family `MonoLisaCode`; references to font
+family names MUST use v3 names rather than pre-v3 names. The
+MonoLisa.dev link and the Nerd Font patch link in `README.md` MUST
+remain valid and point to the same projects. The documentation MUST
+make clear that BOTH terminal configs (WezTerm and Ghostty) use the
+`MonoLisaCode Nerd Font` variant.
 
 **Reason**: The docs already require v3 names; this delta clarifies
 that the requirement covers the new Ghostty config as well, so a
@@ -160,15 +156,14 @@ font.
 
 - **WHEN** a developer reads the Font section of `README.md`
 - **THEN** the primary font is described as `MonoLisaCode` (base)
-  and `MonoLisaCode Nerd Font` (terminal/TUI variant)
-- **AND** the description of the terminal/TUI variant explicitly
-  covers both WezTerm and Ghostty
+  and `MonoLisaCode Nerd Font` (configured family for editors and terminals)
+- **AND** the description explicitly covers both WezTerm and Ghostty
 
 #### Scenario: AGENTS.md uses v3 names
 
 - **WHEN** a developer reads the Environment section of `AGENTS.md`
-- **THEN** the Font bullet names `MonoLisaCode` and notes the
-  `MonoLisaCode Nerd Font` variant for terminals (WezTerm and Ghostty)
+- **THEN** the Font bullet names `MonoLisaCode Nerd Font` for editors
+  and terminals
 
 #### Scenario: README links are preserved
 
